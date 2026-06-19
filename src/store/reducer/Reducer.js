@@ -8,8 +8,8 @@ export const UserReducer=(state=initialState,action)=>{
         return{
             ...state,
             user:action.payload.data,
-            totalRecords:action.payload.TotalRecords,
-            totalPages:action.payload.TotalPages
+            totalRecords:action.payload.totalRecords,
+            totalPages:action.payload.totalPages
         }
     }
     return state
