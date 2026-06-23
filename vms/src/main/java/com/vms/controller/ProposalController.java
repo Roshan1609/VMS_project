@@ -39,11 +39,10 @@ public class ProposalController {
         return proposalService.getByStatus(username,page,size);
     }
     @GetMapping("/get-approved")
-    public ProposalPendindRespDto getApproved(Principal principal,
+    public ProposalPendindRespDto getApproved(
                                               @RequestParam int page,
                                               @RequestParam int size){
-        String username= principal.getName();
-        return proposalService.getApproved(username,page,size);
+        return proposalService.getApproved(page,size);
     }
 
     @PutMapping("status/approved/{proposalId}")
@@ -62,9 +61,9 @@ public class ProposalController {
     }
 
     @GetMapping("/all/policy")
-    public ProposalPageRespDto activePolicy(Principal principal, @RequestParam int page, int size){
-        String username= principal.getName();
-        return proposalService.activePolicy(username,page,size);
+    public ProposalPageRespDto activePolicy(@RequestParam int page, int size){
+
+        return proposalService.activePolicy(page,size);
     }
     @DeleteMapping("/soft-delete/{id}")
     public void softDelete(@PathVariable int id){

@@ -15,11 +15,11 @@ public class PaymentController {
 
     private  final PaymentService paymentService;
 
-    @PostMapping("/api/payment/add/{policy_id}")
-    public void addPayment(@RequestBody PaymentDto dto,@PathVariable int policy_id)
+    @PostMapping("/api/payment/add/{policyId}")
+    public void addPayment(@RequestBody PaymentDto dto,@PathVariable int policyId)
     {
 
-        paymentService.addPayment(dto,policy_id);
+        paymentService.addPayment(dto,policyId);
     }
 
 

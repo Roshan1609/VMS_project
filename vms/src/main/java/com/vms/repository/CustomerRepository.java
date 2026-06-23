@@ -2,10 +2,7 @@ package com.vms.repository;
 
 import com.vms.dto.CustomerPolicyDto;
 import com.vms.model.Customer;
-import com.vms.model.Policy;
 import com.vms.model.Proposal;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
@@ -21,7 +18,7 @@ public interface CustomerRepository extends JpaRepository<Customer,Integer> {
                        p.startDate,
                        p.endDate,
                        v.vehicleNumber,
-                       py.payment_status
+                       py.paymentStatus
            )
            from Policy p
            join p.vehicle v

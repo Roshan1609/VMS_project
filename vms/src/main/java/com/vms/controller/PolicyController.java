@@ -21,17 +21,16 @@ public class PolicyController {
     private PolicyService policyService;
 
     @GetMapping("/all/")
-    public PolicyReduxRepoDto getAll(Principal principal,@RequestParam int page,@RequestParam int size){
-        String Officerusername= principal.getName();
+    public PolicyReduxRepoDto getAll(@RequestParam int page,@RequestParam int size){
 
-        return policyService.getAllPolicy(Officerusername,page,size);
+        return policyService.getAllPolicy(page,size);
     }
     @GetMapping("/all/v2")
-    public PolicyRespoDto getAllV2(Principal principal,@RequestParam int page,
+    public PolicyRespoDto getAllV2(@RequestParam int page,
                                    @RequestParam int size)
     {
-        String adminUsername=principal.getName();
-        return policyService.getAllPageandSize(adminUsername,page,size);
+
+        return policyService.getAllPageAndSize(page,size);
     }
 
     @PostMapping("/add")
@@ -49,10 +48,10 @@ public class PolicyController {
 
     @GetMapping("/getbyusername")
     public List<PolicyDto> getByUsername(Principal principal){
-            String username= principal.getName();
-            return policyService.getByUsername(username);
+            String userName= principal.getName();
+            return policyService.getByUsername(userName);
     }
-    @GetMapping("/getByid")
+    @GetMapping("/getByid/{id}")
     public Policy getById(@PathVariable int id){
         return policyService.getById(id);
     }
@@ -62,11 +61,7 @@ public class PolicyController {
             policyService.delete(id);
 
     }
-    @PutMapping("/update/{id}")
-    public void update(@PathVariable int id, @RequestBody Policy policy){
 
-        policyService.update(id,policy);
-    }
 
     @GetMapping("/gettype")
     public List<Policy> getType(@RequestParam PolicyStatus policyStatus){
@@ -75,9 +70,9 @@ public class PolicyController {
     }
 
     @GetMapping("/get/officername")
-    public List<PolicyOfficerDto>  getPolicyByOfficerName(@RequestParam String officeuserrname)
+    public List<PolicyOfficerDto>  getPolicyByOfficerName(@RequestParam String officeUserName)
     {
-        return policyService.getPolicyByOfficerName(officeuserrname);
+        return policyService.getPolicyByOfficerName(officeUserName);
     }
 
     @GetMapping("/policy-officerId/{officerId}")
@@ -89,10 +84,9 @@ public class PolicyController {
 
     //Stat Api
     @GetMapping("/stat-officer")
-    public CoimbinedStatDto getAllStats(Principal principal){
-        String Officerusername= principal.getName();
-        System.out.println(Officerusername);
-        return policyService.getAllStats(Officerusername);
+    public CoimbinedStatDto getAllStats(){
+
+        return policyService.getAllStats();
     }
 
     @GetMapping("/packages")
@@ -101,9 +95,8 @@ public class PolicyController {
        return policyService.getPackage();
     }
     @GetMapping("/type-status")
-    public AdminAddDto getTypeStatus(Principal principal){
-        String adminUsername= principal.getName();
-        return policyService.getTypeStatus(adminUsername);
+    public AdminAddDto getTypeStatus(){
+        return policyService.getTypeStatus();
     }
 
 

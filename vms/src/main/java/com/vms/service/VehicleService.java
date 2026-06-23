@@ -48,12 +48,7 @@ public class VehicleService {
 
     }
 
-    public List<Vehicle> getAll(String customerusername) {
-        List<Vehicle> vehicles=vehicleRepository.findByCustomerUserUsername(customerusername);
-
-        return vehicles;
-
-
-
+    public List<Vehicle> getAll(String customerUserName) {
+        return  vehicleRepository.findByCustomerUserUsername(customerUserName);
     }
 }

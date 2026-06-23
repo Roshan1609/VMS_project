@@ -13,7 +13,7 @@ public class PaymentAddMapper {
         Payment payment=new Payment();
         payment.setAmtPaid(dto.amtPaid());
         payment.setMethod(dto.method());
-        payment.setPayment_status(dto.paymentStatus());
+        payment.setPaymentStatus(dto.paymentStatus());
         return payment;
 
     }
@@ -22,7 +22,7 @@ public class PaymentAddMapper {
         return new PaymentDto(
                 payment.getAmtPaid(),
                 payment.getMethod(),
-                payment.getPayment_status(),
+                payment.getPaymentStatus(),
                 payment.getPolicy().getId()
         );
     }

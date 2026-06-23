@@ -16,11 +16,11 @@ public class Claim {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    private String claim_desc;
+    private String claimDesc;
     private Double amount;
 
     @Enumerated(value=EnumType.STRING)
-    private ClaimStatus claim_status;
+    private ClaimStatus claimStatus;
 
     @CreationTimestamp
     private Instant date;
@@ -31,5 +31,5 @@ public class Claim {
     @ManyToOne
     private Proposal proposal;
 
-    private String idpath;
+    private String idPath;
 }

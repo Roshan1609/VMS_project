@@ -22,17 +22,16 @@ public class PaymentService {
     private final PaymentRepository paymentRepository;
     private final PaymentAddMapper paymentAddMapper;
 
-    public void addPayment(PaymentDto dto,int policy_id) {
+    public void addPayment(PaymentDto dto,int policyId) {
 
-        Policy policy=policyService.getById(policy_id);
+        Policy policy=policyService.getById(policyId);
         Payment paymentList=paymentAddMapper.mapto(dto);
         paymentList.setPolicy(policy);
-        paymentList.setPayment_status(PaymentStatus.PENDING);
+        paymentList.setPaymentStatus(PaymentStatus.PENDING);
         paymentRepository.save(paymentList);
     }
 
     public List<PaymentDto> getPaymentByPolicy(int policyId) {
-        Policy policy=policyService.getById(policyId);
         List<Payment> list=paymentRepository.getPaymentBypolicy(policyId);
         return list.stream()
                 .map(PaymentAddMapper::mapEnitiytoDto)
@@ -43,6 +42,6 @@ public class PaymentService {
     public void updateStatus(int paymentId) {
         Payment payment=paymentRepository.findById(paymentId)
                 .orElseThrow(()->new ResourceNotFoundException("Invalid Payment ID...."));
-        payment.setPayment_status(PaymentStatus.APPROVED);
+        payment.setPaymentStatus(PaymentStatus.APPROVED);
     }
 }

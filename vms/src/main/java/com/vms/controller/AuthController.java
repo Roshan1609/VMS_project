@@ -1,13 +1,15 @@
 package com.vms.controller;
 
 import com.vms.dto.LoginResponseDto;
-import com.vms.dto.OfficerSignupDto;
 import com.vms.dto.TokenDto;
 import com.vms.model.User;
 import com.vms.service.UserService;
 import com.vms.util.JwtUtility;
 import lombok.AllArgsConstructor;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.security.Principal;
 

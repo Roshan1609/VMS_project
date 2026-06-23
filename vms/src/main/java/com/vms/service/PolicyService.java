@@ -16,14 +16,11 @@ import com.vms.repository.ClaimRepository;
 import com.vms.repository.OfficerRepository;
 import com.vms.repository.PolicyRepository;
 import com.vms.repository.ProposalRepository;
-import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PutMapping;
 
 import java.util.Arrays;
 import java.util.List;
@@ -40,7 +37,7 @@ public class PolicyService {
     private OfficerService officerService;
     private final OfficerRepository officerRepository;
 
-    public PolicyReduxRepoDto getAllPolicy(String Officerusername,int page,int size) {
+    public PolicyReduxRepoDto getAllPolicy(int page,int size) {
 
         Pageable pageable=PageRequest.of(page,size);
         Page<Policy> pages=policyRepository.findAll(pageable);
@@ -55,7 +52,7 @@ public class PolicyService {
                 data
         );
     }
-    public PolicyRespoDto getAllPageandSize(String username,int page, int size) {
+    public PolicyRespoDto getAllPageAndSize(int page, int size) {
         Pageable pageable=PageRequest.of(page,size);
         Page<Proposal> pages=proposalRepository.getAllActive(true,pageable);
         List<Proposal> list=pages.getContent();
@@ -76,8 +73,7 @@ public class PolicyService {
     }
 
     public List<PolicyDto> getByUsername(String username) {
-        List<PolicyDto> policy=policyRepository.getByUsername(username);
-        return policy;
+        return policyRepository.getByUsername(username);
     }
 
 
@@ -86,17 +82,7 @@ public class PolicyService {
         policyRepository.deleteById(id);
     }
 
-    public void update(int id,Policy updatedPolicy) {
-        Policy oldpolicy=getById(id);
 
-        oldpolicy.setPackageName(updatedPolicy.getPackageName());
-        oldpolicy.setPolicyStatus(updatedPolicy.getPolicyStatus());
-        oldpolicy.setPremiumAmount(updatedPolicy.getPremiumAmount());
-        oldpolicy.setReviewRemarks(updatedPolicy.getReviewRemarks());
-        oldpolicy.setReviewStatus(updatedPolicy.getReviewStatus());
-
-        policyRepository.save(oldpolicy);
-    }
 
 
 
@@ -111,20 +97,18 @@ public class PolicyService {
         policyRepository.save(policy);
     }
 
-    public List<PolicyOfficerDto> getPolicyByOfficerName(String officeuserrname) {
-        Officer officer=officerService.getByOfficername(officeuserrname);
+    public List<PolicyOfficerDto> getPolicyByOfficerName(String officeUserName) {
 
-        List<Policy> list= policyRepository.findByOfficerUserUsername(officeuserrname);
+        List<Policy> list= policyRepository.findByOfficerUserUsername(officeUserName);
         return list.stream()
                 .map(policyMapper :: mapEntitytoDto)
                 .toList();
     }
 
     public List<PolicyByOfficerIdDto> getPoliciesByOfficer(int officerId) {
-        Officer officer=officerService.getByOfficerId(officerId);
 
-        List<PolicyByOfficerIdDto> list=policyRepository.getPolicyByOfficerId(officerId);
-        return list;
+        return policyRepository.getPolicyByOfficerId(officerId);
+
     }
 
 
@@ -135,7 +119,7 @@ public class PolicyService {
         proposalRepository.save(proposal);
     }
 
-    public CoimbinedStatDto getAllStats(String officerusername) {
+    public CoimbinedStatDto getAllStats() {
         // Total Policies assigned to officer
         List<Policy> policies =
                 officerRepository.getAllPolicies();
@@ -166,7 +150,7 @@ public class PolicyService {
                 .orElseThrow(()->new ResourceNotFoundException("Invalid Policy ID"));
     }
 
-    public AdminAddDto getTypeStatus(String adminUsername) {
+    public AdminAddDto getTypeStatus() {
         List<PackageName> name =  Arrays.stream(PackageName.values()).toList();
         List<PolicyStatus> status =  Arrays.stream(PolicyStatus.values()).toList();
         return new AdminAddDto(name,status);

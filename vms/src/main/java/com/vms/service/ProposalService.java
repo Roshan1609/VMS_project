@@ -15,7 +15,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @AllArgsConstructor
@@ -39,7 +38,7 @@ public class ProposalService {
         List<Addon> addons = addonRepository.findAllById(dto.addonIds());
         double addonPrice =
                 addons.stream()
-                        .mapToDouble(Addon::getAddon_price)
+                        .mapToDouble(Addon::getAddonPrice)
                         .sum();
 
         double totalPremium = policy.getPremiumAmount() + addonPrice;
@@ -61,7 +60,7 @@ public class ProposalService {
     }
 
     public List<ProposalRespoDto> getAllByCustomer(String customerUsername) {
-        Customer customer=customerService.getByCustomername(customerUsername);
+
         List<Proposal> list=proposalRepository.getAllByCustomer(customerUsername);
         return list.stream()
                 .map(ProposalMapper::mapEntitytoDto)
@@ -109,8 +108,7 @@ public class ProposalService {
         proposalRepository.save(proposal);
     }
 
-    public ProposalPageRespDto activePolicy(String username,int page,int size) {
-        Customer customer= customerService.getByCustomername(username);
+    public ProposalPageRespDto activePolicy(int page,int size) {
         Pageable pageable=PageRequest.of(page,size);
         Page<Proposal> pages=proposalRepository.findAll(pageable);
         List<Proposal> list=pages.getContent();
@@ -144,7 +142,7 @@ public class ProposalService {
                 addonRepository.findAllById(dto.addonIds());
         double addonPrice =
                 addons.stream()
-                        .mapToDouble(Addon::getAddon_price)
+                        .mapToDouble(Addon::getAddonPrice)
                         .sum();
         double totalPremium = policy.getPremiumAmount()+ addonPrice;
         return new QuoteDto(
@@ -155,7 +153,7 @@ public class ProposalService {
         );
     }
 
-    public ProposalPendindRespDto getApproved(String username, int page, int size) {
+    public ProposalPendindRespDto getApproved( int page, int size) {
         Pageable pageable=PageRequest.of(page,size);
         Page<Proposal> pages=proposalRepository.getApproved(pageable);
         List<Proposal> list=pages.getContent();

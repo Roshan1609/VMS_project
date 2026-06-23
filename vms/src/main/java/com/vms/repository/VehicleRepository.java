@@ -1,6 +1,5 @@
 package com.vms.repository;
 
-import com.vms.dto.VehicleInsuranceDto;
 import com.vms.model.Policy;
 import com.vms.model.Vehicle;
 import org.springframework.data.jpa.repository.JpaRepository;

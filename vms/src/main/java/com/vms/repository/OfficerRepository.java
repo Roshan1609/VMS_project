@@ -1,7 +1,6 @@
 package com.vms.repository;
 
 import com.vms.dto.PolicyOfficerJPQLStatRespDto;
-import com.vms.model.Claim;
 import com.vms.model.Officer;
 import com.vms.model.Policy;
 import com.vms.model.Proposal;

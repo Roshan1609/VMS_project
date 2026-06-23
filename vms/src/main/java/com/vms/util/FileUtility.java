@@ -2,17 +2,13 @@ package com.vms.util;
 
 
 import com.vms.exception.FileInvalidExtensionException;
-import lombok.AllArgsConstructor;
-import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.FileNotFoundException;
 import java.util.List;
 
-@Component
-@AllArgsConstructor
 public class FileUtility {
-
+    private FileUtility(){}
     public static void validatefile(MultipartFile file) throws FileNotFoundException {
 
         if(file.isEmpty()){

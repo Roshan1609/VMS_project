@@ -12,6 +12,6 @@ public class Addon {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     @Column(nullable = false)
-     private String addon_name;
-    private Double addon_price;
+     private String addonName;
+    private Double addonPrice;
 }

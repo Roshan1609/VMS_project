@@ -17,13 +17,13 @@ public class Payment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    private Double AmtPaid;
+    private Double amtPaid;
 
     @Enumerated(value = EnumType.STRING)
     private PaymentMethod method;
 
     @Enumerated(value = EnumType.STRING)
-    private PaymentStatus payment_status;
+    private PaymentStatus paymentStatus;
 
     @CreationTimestamp
     private Instant date;

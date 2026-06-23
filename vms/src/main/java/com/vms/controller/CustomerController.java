@@ -7,7 +7,6 @@ import com.vms.dto.CustomerSignupDto;
 import com.vms.service.CustomerService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
-import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
@@ -23,14 +22,14 @@ public class CustomerController {
 
     @GetMapping("/all-details")
     public List<CustomerPolicyDto> getAllDetails(Principal principal){
-        String CustomerUsername= principal.getName();
-        return customerService.getAllDetails(CustomerUsername);
+        String customerUsername= principal.getName();
+        return customerService.getAllDetails(customerUsername);
     }
 
     @PostMapping("/customer-signup")
-    public void  Csignup(@Valid @RequestBody CustomerSignupDto customerSignupDto)
+    public void  customerSignup(@Valid @RequestBody CustomerSignupDto customerSignupDto)
     {
-        customerService.Csignup(customerSignupDto);
+        customerService.customerSignup(customerSignupDto);
     }
 
     @GetMapping("/dashboard/{customerId}")
@@ -41,8 +40,8 @@ public class CustomerController {
     //stat Api
     @GetMapping("/stat-customer")
     public CoimbinedStatDto getAllCustomerStat(Principal principal){
-        String Customerusername= principal.getName();
-        return customerService.getAllCustomerStat(Customerusername);
+        String customerUserName= principal.getName();
+        return customerService.getAllCustomerStat(customerUserName);
     }
 
 

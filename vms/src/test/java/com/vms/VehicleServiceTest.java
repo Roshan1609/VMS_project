@@ -4,7 +4,6 @@ import com.vms.dto.VechileReqDto;
 import com.vms.enums.VechileType;
 import com.vms.model.Customer;
 import com.vms.model.Vehicle;
-import com.vms.repository.CustomerRepository;
 import com.vms.repository.VehicleRepository;
 import com.vms.service.CustomerService;
 import com.vms.service.VehicleService;
@@ -20,11 +19,9 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
-public class VehicleServiceTest {
+class VehicleServiceTest {
 
     @Mock
     private VehicleRepository vehicleRepository;
@@ -40,7 +37,7 @@ public class VehicleServiceTest {
     private Vehicle vehicle2;
 
     @BeforeEach
-    public void SampleData(){
+    void SampleData(){
         customer = new Customer();
         customer.setId(1);
         dto = new VechileReqDto("Honda City", "White", "TN01AB1234", VechileType.CAR);

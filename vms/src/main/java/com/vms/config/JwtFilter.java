@@ -28,7 +28,6 @@ public class JwtFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
-        /// intercept the token , validate it or else throw an exception
 
         final String authorizationHeader = request.getHeader("Authorization");
         String username = null;
@@ -59,7 +58,7 @@ public class JwtFilter extends OncePerRequestFilter {
 
         }
         catch(Exception e){
-            e.printStackTrace();
+            logger.error("Error occured");
         }
 
 

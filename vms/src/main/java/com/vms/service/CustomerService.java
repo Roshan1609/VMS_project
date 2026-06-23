@@ -31,28 +31,27 @@ public class CustomerService {
     private final ClaimRepository claimRepository;
 
     @Value("${customer.password.temp}")
-    private String CustomerTemppassword;
+    private String customerTempPassword;
 
     public List<CustomerPolicyDto> getAllDetails(String username)
     {
-        List<CustomerPolicyDto> policy=customerRepository.getAllDetails(username);
-        return policy;
+        return customerRepository.getAllDetails(username);
     }
 
-    public void Csignup(CustomerSignupDto dto)
+    public void customerSignup(CustomerSignupDto dto)
     {
         String username=dto.username();
         String phone=dto.phone();
         String address=dto.address();
         String dob= dto.dob();
 
-        String password=CustomerTemppassword;
+        String password=customerTempPassword;
 
-        String encodedpassword=passwordEncoder.encode(password);
+        String encodedPassword=passwordEncoder.encode(password);
         Role role= Role.CUSTOMER;
         User user=new User();
         user.setUsername(username);
-        user.setPassword(encodedpassword);
+        user.setPassword(encodedPassword);
         user.setRole(role);
 
         Customer customer=new Customer();

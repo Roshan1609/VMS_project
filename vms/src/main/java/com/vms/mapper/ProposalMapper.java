@@ -7,9 +7,9 @@ import com.vms.model.Proposal;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Component;
 
-@Component
-@AllArgsConstructor
+
 public class ProposalMapper {
+    private ProposalMapper(){}
     public static ProposalRespoDto mapEntitytoDto(Proposal proposal) {
         return new ProposalRespoDto(
                 proposal.getProposalId(),

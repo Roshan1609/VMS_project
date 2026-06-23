@@ -40,12 +40,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(value = MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String,String>> handleMethodArgumentNotValidException(MethodArgumentNotValidException e, Principal principal)
     {
-        //resourceUtil.setMessage(e.getMessage());
         logger.warn("Validation failed for user {} ", principal.getName() );
         BindingResult bindingResult=e.getBindingResult();
-        List<FieldError> error=bindingResult.getFieldErrors();
+        List<FieldError> err=bindingResult.getFieldErrors();
         Map<String,String> map=new HashMap<>();
-        for(FieldError errors: error)
+        for(FieldError errors: err)
         {
             map.put(errors.getField(),errors.getDefaultMessage());
             logger.error("Field {} - message: {}", errors.getField(), errors.getDefaultMessage());

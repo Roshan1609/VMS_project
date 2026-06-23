@@ -30,7 +30,7 @@ public interface ClaimRepository extends JpaRepository<Claim,Integer> {
     @Query("""
             select c from Claim c
                         join c.proposal p
-                                    where c.claim_status="PENDING"
+                                    where c.claimStatus="PENDING"
             """)
     Page<Claim> getPendingClaims(Pageable pageable);
 

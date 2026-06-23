@@ -24,10 +24,9 @@ public class FileController {
     }
 
     @PostMapping("/claim/upload")
-    public void claimUpload(Principal principal,
+    public void claimUpload(
                        @RequestParam("file")MultipartFile file) throws IOException {
-        String username= principal.getName();
-        officerService.claimUpload(username,file);
+        officerService.claimUpload(file);
     }
 
 }

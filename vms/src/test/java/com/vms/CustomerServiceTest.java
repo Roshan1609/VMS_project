@@ -1,13 +1,9 @@
 package com.vms;
 
 import com.vms.dto.CustomerPolicyDto;
-import com.vms.dto.VechileReqDto;
 import com.vms.enums.PackageName;
 import com.vms.enums.PaymentStatus;
 import com.vms.enums.PolicyStatus;
-import com.vms.enums.VechileType;
-import com.vms.model.Customer;
-import com.vms.model.Vehicle;
 import com.vms.repository.CustomerRepository;
 import com.vms.service.CustomerService;
 import org.junit.jupiter.api.BeforeEach;
@@ -24,7 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-public class CustomerServiceTest {
+class CustomerServiceTest {
 
     @Mock
     private CustomerRepository customerRepository;
@@ -34,7 +30,7 @@ public class CustomerServiceTest {
 
 
     private CustomerPolicyDto policy1;
-    private CustomerPolicyDto policy2;
+
     @BeforeEach
     void sampleData() {
 
@@ -49,16 +45,6 @@ public class CustomerServiceTest {
                 PaymentStatus.APPROVED
         );
 
-        policy2 = new CustomerPolicyDto(
-                2,
-                PolicyStatus.APPROVED,
-                PackageName.STANDARD,
-                3000.0,
-                Instant.now(),
-                Instant.now(),
-                "TN02CD5678",
-                PaymentStatus.APPROVED
-        );
 
 
     }

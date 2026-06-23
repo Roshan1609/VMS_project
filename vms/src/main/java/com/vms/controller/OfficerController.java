@@ -8,8 +8,6 @@ import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
-import java.security.Principal;
-
 @RestController
 @AllArgsConstructor
 @RequestMapping("/api/officer")
@@ -28,9 +26,9 @@ public class OfficerController {
     }
 
     @GetMapping("/admin-stat")
-    public CoimbinedStatDto getAllData(Principal principal){
-        String adminUsername= principal.getName();
-        return officerService.getAllData(adminUsername);
+    public CoimbinedStatDto getAllData(){
+
+        return officerService.getAllData();
     }
 
 

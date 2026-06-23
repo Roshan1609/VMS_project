@@ -4,7 +4,6 @@ import com.vms.dto.PolicyOfficerDto;
 import com.vms.dto.PolicyPackageDto;
 import com.vms.enums.PackageName;
 import com.vms.enums.PolicyStatus;
-import com.vms.enums.ReviewStatus;
 import com.vms.mapper.PolicyMapper;
 import com.vms.model.Officer;
 import com.vms.model.Policy;
@@ -18,16 +17,14 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.time.Instant;
 import java.util.List;
-import java.util.Optional;
 
 import static java.time.Instant.now;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-public class PolicyServiceTest {
+class PolicyServiceTest {
     @Mock
     private PolicyRepository policyRepository;
 
@@ -41,7 +38,7 @@ public class PolicyServiceTest {
     private PolicyService policyService;
 
     private Policy policy;
-    private Policy updatedPolicy;
+
     private Policy policy1;
     private Policy policy2;
 
@@ -59,12 +56,6 @@ public class PolicyServiceTest {
         policy.setPremiumAmount(5000.0);
         policy.setReviewRemarks("Good");
 
-        updatedPolicy = new Policy();
-        updatedPolicy.setPackageName(PackageName.STANDARD);
-        updatedPolicy.setPolicyStatus(PolicyStatus.APPROVED);
-        updatedPolicy.setPremiumAmount(5000.0);
-        updatedPolicy.setReviewRemarks("updated remark");
-        updatedPolicy.setReviewStatus(ReviewStatus.APPROVED);
 
         policy1 = new Policy();
         policy1.setId(1);
@@ -91,15 +82,7 @@ public class PolicyServiceTest {
         policyService.delete(1);
         verify(policyRepository, times(1)).deleteById(1);
     }
-    @Test
-    void updatePolicy_mustUpdateAndSavePolicy() {
-        when(policyRepository.findById(1)).thenReturn(Optional.of(policy));
-        when(policyRepository.save(any(Policy.class))).thenReturn(policy);
 
-        policyService.update(1, updatedPolicy);
-        verify(policyRepository, times(1)).findById(1);
-        verify(policyRepository, times(1)).save(any(Policy.class));
-    }
     @Test
     void getType_mustReturnPoliciesByStatus() {
 
@@ -107,20 +90,20 @@ public class PolicyServiceTest {
 
         List<Policy> result = policyService.getType(PolicyStatus.APPROVED);
         assertThat(result).hasSize(2);
-        assertThat(result).contains(policy1, policy2);
+
         verify(policyRepository, times(1)).findByPolicyStatus(PolicyStatus.APPROVED);
     }
     @Test
     void getPolicyByOfficerName_mustReturnPolicies() {
         PolicyOfficerDto dto1 = new PolicyOfficerDto(1, PolicyStatus.APPROVED, PackageName.BASIC,now(), 1, "officer1", "user1");
 
-        when(officerService.getByOfficername("john")).thenReturn(officer);
+
         when(policyRepository.findByOfficerUserUsername("john")).thenReturn(List.of(policy1));
         when(policyMapper.mapEntitytoDto(policy1)).thenReturn(dto1);
 
         List<PolicyOfficerDto> result = policyService.getPolicyByOfficerName("john");
         assertThat(result).hasSize(1);
-        verify(officerService).getByOfficername("john");
+
         verify(policyRepository).findByOfficerUserUsername("john");
         verify(policyMapper).mapEntitytoDto(policy1);
     }

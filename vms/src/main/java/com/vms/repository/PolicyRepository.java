@@ -4,9 +4,6 @@ import com.vms.dto.PolicyByOfficerIdDto;
 import com.vms.dto.PolicyDto;
 import com.vms.enums.PolicyStatus;
 import com.vms.model.Policy;
-import com.vms.model.Proposal;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 

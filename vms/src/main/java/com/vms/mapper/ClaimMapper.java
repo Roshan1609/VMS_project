@@ -22,7 +22,7 @@ public class ClaimMapper {
 
         Claim claim=new Claim();
         claim.setProposal(proposal);
-        claim.setClaim_desc(dto.claim_desc());
+        claim.setClaimDesc(dto.claim_desc());
         claim.setAmount(dto.amount());
         return claim;
     }
@@ -30,9 +30,9 @@ public class ClaimMapper {
     public static ClaimCustomerDto mapEntityToDto(Claim claim) {
         return new ClaimCustomerDto(
                 claim.getId(),
-                claim.getClaim_desc(),
+                claim.getClaimDesc(),
                 claim.getAmount(),
-                claim.getClaim_status(),
+                claim.getClaimStatus(),
                 claim.getProposal().getVehicle().getModel(),
                 claim.getProposal().getCustomer().getName()
         );
@@ -41,9 +41,9 @@ public class ClaimMapper {
     public static ClaimFullDTO mapFullEntityToDto(Claim claim) {
         return  new ClaimFullDTO(
                 claim.getId(),
-                claim.getClaim_desc(),
+                claim.getClaimDesc(),
                 claim.getAmount(),
-                claim.getClaim_status(),
+                claim.getClaimStatus(),
 
                 claim.getPolicy().getId(),
                 claim.getPolicy().getPackageName(),

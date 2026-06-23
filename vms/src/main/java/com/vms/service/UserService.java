@@ -10,8 +10,6 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-
 @Service
 @AllArgsConstructor
 public class UserService implements UserDetailsService {
@@ -26,7 +24,6 @@ public class UserService implements UserDetailsService {
         logger.info("User Details fetched for user {}", user.getUsername());
         return user;
     }
-
     public User save(User user) {
         return userRepository.save(user);
     }

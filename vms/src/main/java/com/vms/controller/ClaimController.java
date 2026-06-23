@@ -1,6 +1,9 @@
 package com.vms.controller;
 
-import com.vms.dto.*;
+import com.vms.dto.ClaimADDDto;
+import com.vms.dto.ClaimCustomerDto;
+import com.vms.dto.ClaimFullDTO;
+import com.vms.dto.ClaimPendingRespDto;
 import com.vms.model.Claim;
 import com.vms.service.ClaimService;
 import lombok.AllArgsConstructor;
@@ -19,18 +22,18 @@ public class ClaimController {
     private final ClaimService claimService;
 
     @PostMapping("/add")
-    public Claim addClaim(@RequestBody ClaimADDDto dto, Principal principal){
-        String CustomerUsername= principal.getName();
-        return claimService.addClaim(dto,CustomerUsername);
+    public Claim addClaim(@RequestBody ClaimADDDto dto){
+
+        return claimService.addClaim(dto);
     }
 
 
     @GetMapping("/get-claims")
     public List<ClaimCustomerDto> getClaims(Principal principal)
     {
-        System.out.println("logged user"+principal.getName());
-        String Customerusername= principal.getName();
-        return claimService.getClaims(Customerusername);
+
+        String customerUserName= principal.getName();
+        return claimService.getClaims(customerUserName);
 
     }
     @GetMapping("/full/{claimId}")

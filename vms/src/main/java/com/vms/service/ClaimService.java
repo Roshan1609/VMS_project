@@ -4,7 +4,8 @@ import com.vms.dto.*;
 import com.vms.enums.ClaimStatus;
 import com.vms.exception.ResourceNotFoundException;
 import com.vms.mapper.ClaimMapper;
-import com.vms.model.*;
+import com.vms.model.Claim;
+import com.vms.model.Proposal;
 import com.vms.repository.ClaimRepository;
 import com.vms.repository.PolicyRepository;
 import com.vms.repository.ProposalRepository;
@@ -27,13 +28,15 @@ public class ClaimService {
     private final OfficerService officerService;
     private final ProposalRepository proposalRepository;
 
-    public Claim addClaim(ClaimADDDto dto, String customerUsername) {
+    private static final String INVALID_CLAIM_ID="Invalid Claim ID";
+    public Claim addClaim(ClaimADDDto dto) {
+
         Proposal proposal =
                 proposalRepository.findById(dto.proposalId())
                         .orElseThrow(() ->
                                 new ResourceNotFoundException("Invalid Proposal"));
         Claim claimlist=ClaimMapper.mapDtoToEntity(dto,proposal);
-        claimlist.setClaim_status(ClaimStatus.PENDING);
+        claimlist.setClaimStatus(ClaimStatus.PENDING);
 
         return claimRepository.save(claimlist);
 
@@ -42,7 +45,7 @@ public class ClaimService {
 
     public List<ClaimCustomerDto> getClaims(String username) {
 
-        System.out.println("username"+username);
+
         List<Claim> list=claimRepository.getClaimByCustomerusername(username);
 
         return list.stream()
@@ -52,12 +55,12 @@ public class ClaimService {
 
     public Claim getById(int claimId){
         return claimRepository.findById(claimId)
-                .orElseThrow(()->new ResourceNotFoundException("Invalid Claim ID...."));
+                .orElseThrow(()->new ResourceNotFoundException(INVALID_CLAIM_ID));
     }
 
 
     public List<ClaimFullDTO> getClaimDetails(int claimId) {
-        Claim claim=getById(claimId);
+
         List<Claim> list=claimRepository.getClaimFullDetailsById(claimId);
 
         return list.stream()
@@ -83,15 +86,15 @@ public class ClaimService {
 
     public void updateApproved(int claimId) {
         Claim claim=claimRepository.findById(claimId)
-                .orElseThrow(()->new ResourceNotFoundException("Invalid Claim ID...."));
-        claim.setClaim_status(ClaimStatus.APPROVED);
+                .orElseThrow(()->new ResourceNotFoundException(INVALID_CLAIM_ID));
+        claim.setClaimStatus(ClaimStatus.APPROVED);
         claimRepository.save(claim);
     }
 
     public void updateRejected(int claimId) {
         Claim claim=claimRepository.findById(claimId)
-                .orElseThrow(()->new ResourceNotFoundException("Invalid Claim ID...."));
-        claim.setClaim_status(ClaimStatus.REJECTED);
+                .orElseThrow(()->new ResourceNotFoundException(INVALID_CLAIM_ID));
+        claim.setClaimStatus(ClaimStatus.REJECTED);
         claimRepository.save(claim);
     }
 }

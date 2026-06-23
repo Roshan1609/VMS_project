@@ -1,6 +1,5 @@
 package com.vms.dto;
 
-import com.vms.enums.ClaimStatus;
 import com.vms.enums.PackageName;
 
 public record ClaimRespoDto(

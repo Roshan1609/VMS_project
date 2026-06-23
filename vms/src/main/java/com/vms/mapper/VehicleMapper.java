@@ -6,14 +6,10 @@ import com.vms.dto.VehicleInsuranceDto;
 import com.vms.model.Policy;
 import com.vms.model.Vehicle;
 import jakarta.validation.Valid;
-import lombok.AllArgsConstructor;
-import org.springframework.stereotype.Component;
 
-import java.util.List;
+public final class VehicleMapper {
 
-@Component
-@AllArgsConstructor
-public class VehicleMapper {
+    private VehicleMapper(){}
     public static  CustomerVehicleDto mapEntityToDto(Vehicle vehicle)
     {
         return new CustomerVehicleDto(
